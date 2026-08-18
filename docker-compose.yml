@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cwazypay-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cwazypay
+      POSTGRES_PASSWORD: cwazypay_dev_password
+      POSTGRES_DB: cwazypay
+    ports:
+      - "5433:5432"
+    volumes:
+      - cwazypay_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cwazypay -d cwazypay"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cwazypay_postgres_data:
