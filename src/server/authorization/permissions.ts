@@ -1,0 +1,156 @@
+import type { CompanyRoleCode } from "@prisma/client";
+
+/**
+ * Canonical permission catalog. Every backend mutation and every
+ * non-self-service read must be gated by one of these codes via
+ * requirePermission() — never by role name directly, so the mapping below is
+ * the single source of truth for "who can do what."
+ */
+export const PERMISSIONS = {
+  COMPANY_MANAGE: "company:manage",
+  ROLES_MANAGE: "roles:manage",
+
+  DEPARTMENT_READ: "department:read",
+  DEPARTMENT_WRITE: "department:write",
+  DESIGNATION_READ: "designation:read",
+  DESIGNATION_WRITE: "designation:write",
+
+  EMPLOYEE_READ: "employee:read",
+  EMPLOYEE_READ_SENSITIVE: "employee:read_sensitive",
+  EMPLOYEE_WRITE: "employee:write",
+  EMPLOYEE_DELETE: "employee:delete",
+
+  DOCUMENT_READ: "document:read",
+  DOCUMENT_WRITE: "document:write",
+
+  ATTENDANCE_READ_SELF: "attendance:read_self",
+  ATTENDANCE_WRITE_SELF: "attendance:write_self",
+  ATTENDANCE_READ_ALL: "attendance:read_all",
+  ATTENDANCE_MANAGE: "attendance:manage",
+  ATTENDANCE_CORRECTION_REQUEST: "attendance_correction:request",
+  ATTENDANCE_CORRECTION_APPROVE: "attendance_correction:approve",
+
+  LEAVE_READ_SELF: "leave:read_self",
+  LEAVE_REQUEST: "leave:request",
+  LEAVE_READ_ALL: "leave:read_all",
+  LEAVE_APPROVE_MANAGER: "leave:approve_manager",
+  LEAVE_APPROVE_HR: "leave:approve_hr",
+  LEAVE_MANAGE_TYPES: "leave:manage_types",
+
+  HOLIDAY_READ: "holiday:read",
+  HOLIDAY_WRITE: "holiday:write",
+
+  SALARY_STRUCTURE_READ: "salary_structure:read",
+  SALARY_STRUCTURE_WRITE: "salary_structure:write",
+  SALARY_ASSIGNMENT_WRITE: "salary_assignment:write",
+
+  PAYROLL_READ: "payroll:read",
+  PAYROLL_RUN: "payroll:run",
+  PAYROLL_APPROVE: "payroll:approve",
+  PAYROLL_LOCK: "payroll:lock",
+
+  PAYSLIP_READ_SELF: "payslip:read_self",
+  PAYSLIP_READ_ALL: "payslip:read_all",
+
+  REPORTS_READ: "reports:read",
+  AUDIT_READ: "audit:read",
+  NOTIFICATIONS_READ: "notifications:read",
+} as const;
+
+export type PermissionCode = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+
+export const ALL_PERMISSIONS: PermissionCode[] = Object.values(PERMISSIONS);
+
+/**
+ * Default permission grants per company role. Seeded into role_permissions
+ * at database-init time; this object is the source of truth for that seed.
+ */
+export const DEFAULT_ROLE_PERMISSIONS: Record<CompanyRoleCode, PermissionCode[]> = {
+  COMPANY_ADMIN: ALL_PERMISSIONS,
+
+  HR_MANAGER: [
+    PERMISSIONS.DEPARTMENT_READ,
+    PERMISSIONS.DEPARTMENT_WRITE,
+    PERMISSIONS.DESIGNATION_READ,
+    PERMISSIONS.DESIGNATION_WRITE,
+    PERMISSIONS.EMPLOYEE_READ,
+    PERMISSIONS.EMPLOYEE_READ_SENSITIVE,
+    PERMISSIONS.EMPLOYEE_WRITE,
+    PERMISSIONS.DOCUMENT_READ,
+    PERMISSIONS.DOCUMENT_WRITE,
+    PERMISSIONS.ATTENDANCE_READ_SELF,
+    PERMISSIONS.ATTENDANCE_WRITE_SELF,
+    PERMISSIONS.ATTENDANCE_READ_ALL,
+    PERMISSIONS.ATTENDANCE_MANAGE,
+    PERMISSIONS.ATTENDANCE_CORRECTION_REQUEST,
+    PERMISSIONS.ATTENDANCE_CORRECTION_APPROVE,
+    PERMISSIONS.LEAVE_READ_SELF,
+    PERMISSIONS.LEAVE_REQUEST,
+    PERMISSIONS.LEAVE_READ_ALL,
+    PERMISSIONS.LEAVE_APPROVE_HR,
+    PERMISSIONS.LEAVE_MANAGE_TYPES,
+    PERMISSIONS.HOLIDAY_READ,
+    PERMISSIONS.HOLIDAY_WRITE,
+    PERMISSIONS.PAYROLL_READ,
+    PERMISSIONS.PAYSLIP_READ_SELF,
+    PERMISSIONS.REPORTS_READ,
+    PERMISSIONS.NOTIFICATIONS_READ,
+  ],
+
+  PAYROLL_ADMIN: [
+    PERMISSIONS.EMPLOYEE_READ,
+    PERMISSIONS.SALARY_STRUCTURE_READ,
+    PERMISSIONS.SALARY_STRUCTURE_WRITE,
+    PERMISSIONS.SALARY_ASSIGNMENT_WRITE,
+    PERMISSIONS.PAYROLL_READ,
+    PERMISSIONS.PAYROLL_RUN,
+    PERMISSIONS.PAYROLL_APPROVE,
+    PERMISSIONS.PAYROLL_LOCK,
+    PERMISSIONS.PAYSLIP_READ_SELF,
+    PERMISSIONS.PAYSLIP_READ_ALL,
+    PERMISSIONS.REPORTS_READ,
+    PERMISSIONS.ATTENDANCE_READ_SELF,
+    PERMISSIONS.ATTENDANCE_WRITE_SELF,
+    PERMISSIONS.LEAVE_READ_SELF,
+    PERMISSIONS.LEAVE_REQUEST,
+    PERMISSIONS.HOLIDAY_READ,
+    PERMISSIONS.NOTIFICATIONS_READ,
+  ],
+
+  MANAGER: [
+    PERMISSIONS.EMPLOYEE_READ,
+    PERMISSIONS.ATTENDANCE_READ_SELF,
+    PERMISSIONS.ATTENDANCE_WRITE_SELF,
+    PERMISSIONS.ATTENDANCE_READ_ALL,
+    PERMISSIONS.ATTENDANCE_CORRECTION_REQUEST,
+    PERMISSIONS.ATTENDANCE_CORRECTION_APPROVE,
+    PERMISSIONS.LEAVE_READ_SELF,
+    PERMISSIONS.LEAVE_REQUEST,
+    PERMISSIONS.LEAVE_READ_ALL,
+    PERMISSIONS.LEAVE_APPROVE_MANAGER,
+    PERMISSIONS.HOLIDAY_READ,
+    PERMISSIONS.PAYSLIP_READ_SELF,
+    PERMISSIONS.REPORTS_READ,
+    PERMISSIONS.NOTIFICATIONS_READ,
+  ],
+
+  EMPLOYEE: [
+    PERMISSIONS.EMPLOYEE_READ,
+    PERMISSIONS.ATTENDANCE_READ_SELF,
+    PERMISSIONS.ATTENDANCE_WRITE_SELF,
+    PERMISSIONS.ATTENDANCE_CORRECTION_REQUEST,
+    PERMISSIONS.LEAVE_READ_SELF,
+    PERMISSIONS.LEAVE_REQUEST,
+    PERMISSIONS.HOLIDAY_READ,
+    PERMISSIONS.PAYSLIP_READ_SELF,
+    PERMISSIONS.NOTIFICATIONS_READ,
+  ],
+};
+
+export const ROLE_LABELS: Record<CompanyRoleCode, string> = {
+  COMPANY_ADMIN: "Company Admin",
+  HR_MANAGER: "HR Manager",
+  PAYROLL_ADMIN: "Payroll Admin",
+  MANAGER: "Manager",
+  EMPLOYEE: "Employee",
+};
