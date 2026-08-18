@@ -4,7 +4,6 @@ import {
   Users,
   Building2,
   IdCard,
-  FileText,
   Clock,
   CalendarDays,
   CalendarCheck,
@@ -38,7 +37,6 @@ export const NAV_SECTIONS: NavItem[] = [
       { label: "Employees", href: "/employees", icon: Users, permission: PERMISSIONS.EMPLOYEE_READ },
       { label: "Departments", href: "/departments", icon: Building2, permission: PERMISSIONS.DEPARTMENT_READ },
       { label: "Designations", href: "/designations", icon: IdCard, permission: PERMISSIONS.DESIGNATION_READ },
-      { label: "Documents", href: "/documents", icon: FileText, permission: PERMISSIONS.DOCUMENT_READ },
     ],
   },
   {
