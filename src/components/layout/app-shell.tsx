@@ -117,7 +117,7 @@ export function AppShell({
                 <p className="mt-1 text-xs font-normal text-muted-foreground">{user.roleLabels.join(", ")}</p>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem render={<Link href="/profile">Profile</Link>} />
+              <DropdownMenuItem nativeButton={false} render={<Link href="/profile">Profile</Link>} />
               <DropdownMenuSeparator />
               <form action={logoutAction}>
                 <button type="submit" className="flex w-full items-center gap-2 px-2 py-1.5 text-sm text-destructive">

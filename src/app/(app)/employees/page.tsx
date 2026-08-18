@@ -6,6 +6,7 @@ import { listEmployees } from "@/server/services/employee.service";
 import { listDepartments, listDesignations } from "@/server/services/org.service";
 import { employeeFilterSchema } from "@/lib/validation/employee";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -50,13 +51,9 @@ export default async function EmployeesPage({
           <h1 className="text-2xl font-semibold tracking-tight">Employees</h1>
           <p className="text-muted-foreground">{total} total</p>
         </div>
-        <Button
-          render={
-            <Link href="/employees/new">
-              <Plus className="size-4" /> Add employee
-            </Link>
-          }
-        />
+        <ButtonLink href="/employees/new">
+          <Plus className="size-4" /> Add employee
+        </ButtonLink>
       </div>
 
       <form className="flex flex-wrap gap-3" method="get">
@@ -141,7 +138,9 @@ export default async function EmployeesPage({
       {pageCount > 1 && (
         <div className="flex justify-center gap-2">
           {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
-            <Button key={p} variant={p === page ? "default" : "outline"} size="sm" render={<Link href={pageHref(p)}>{p}</Link>} />
+            <ButtonLink key={p} href={pageHref(p)} variant={p === page ? "default" : "outline"} size="sm">
+              {p}
+            </ButtonLink>
           ))}
         </div>
       )}

@@ -45,8 +45,8 @@ export const NAV_SECTIONS: NavItem[] = [
     icon: Clock,
     permission: PERMISSIONS.ATTENDANCE_READ_SELF,
     children: [
-      { label: "Overview", href: "/attendance", icon: Clock, permission: PERMISSIONS.ATTENDANCE_READ_SELF },
-      { label: "Calendar", href: "/attendance/calendar", icon: CalendarDays, permission: PERMISSIONS.ATTENDANCE_READ_SELF },
+      { label: "My attendance", href: "/attendance", icon: Clock, permission: PERMISSIONS.ATTENDANCE_READ_SELF },
+      { label: "Team attendance", href: "/attendance/team", icon: CalendarDays, permission: PERMISSIONS.ATTENDANCE_READ_ALL },
       { label: "Corrections", href: "/attendance/corrections", icon: ClipboardEdit, permission: PERMISSIONS.ATTENDANCE_CORRECTION_REQUEST },
     ],
   },
