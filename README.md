@@ -10,33 +10,92 @@ every number on a payslip can be traced back to the rule that produced it.
 
 ---
 
-## Quick start
+> ### ⚠️ Do not open this with VS Code Live Server
+>
+> Live Server (and any "open index.html in browser" approach) **cannot run this
+> app**. You'll just get a directory listing of the project folder.
+>
+> This is a *server-rendered* application — every page is built on the server per
+> request: it reads your session cookie, checks permissions, and queries
+> PostgreSQL before sending any HTML. There are no static `.html` files to serve.
+> It only runs via `npm run dev`, at **http://localhost:3000**.
+
+---
+
+## Prerequisites
+
+Install these first:
+
+| Tool | Why | Check it works |
+| --- | --- | --- |
+| [Node.js 20+](https://nodejs.org) | Runs the app | `node --version` |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | Runs the PostgreSQL database | `docker --version` |
+| [Git](https://git-scm.com) | Clones the repo | `git --version` |
+
+Docker Desktop must be **running** (whale icon in your system tray) before you
+start — the database lives in a container.
+
+## Setup — first time only
+
+**1. Clone and install**
 
 ```bash
-npm install
+git clone https://github.com/chinmaykelkarji-ux/CwazyPay.git
 ```
+
+```bash
+cd CwazyPay && npm install
+```
+
+**2. Start the database**
 
 ```bash
 docker compose up -d
 ```
 
+**3. Create your `.env` file**
+
 ```bash
 cp .env.example .env
 ```
 
-Generate a session secret and put it in `.env` as `AUTH_SECRET`:
+Windows PowerShell users: use `copy .env.example .env` instead.
+
+**4. Generate a session secret**
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-Then create the schema, seed the demo company, and start the app:
+Copy the output and paste it into `.env` as the `AUTH_SECRET` value, replacing
+`replace-with-a-32+-byte-random-secret`. Keep the quotes.
+
+**5. Create the database tables and load demo data**
 
 ```bash
-npm run db:migrate && npm run db:seed && npm run dev
+npm run db:migrate && npm run db:seed
 ```
 
-Open http://localhost:3000.
+## Running it
+
+```bash
+npm run dev
+```
+
+Open **http://localhost:3000** and sign in with one of the demo logins below.
+
+Press `Ctrl+C` in the terminal to stop. Next time you only need
+`docker compose up -d` and `npm run dev` — steps 1–5 are one-time.
+
+### If something goes wrong
+
+| Symptom | Cause and fix |
+| --- | --- |
+| Directory listing instead of the app | You're on Live Server (port 5500). Use `npm run dev` and port 3000. |
+| `ECONNREFUSED` / "Can't reach database" | Docker Desktop isn't running, or the container is stopped. Run `docker compose up -d`. |
+| `PrismaClientInitializationError` | `.env` is missing or `DATABASE_URL` is wrong. Redo step 3. |
+| Port 5432 already in use | You have another PostgreSQL installed. This project already uses **5433** to avoid that clash. |
+| `has no exported member 'PrismaClient'` | Run `npm run db:generate`. |
 
 ### Demo logins (development only)
 
