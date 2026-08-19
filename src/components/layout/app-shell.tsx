@@ -91,14 +91,23 @@ export function AppShell({
 
           <div className="flex-1" />
 
-          <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
-            <Bell className="size-5" />
-            {unreadCount > 0 && (
-              <Badge className="absolute -right-1 -top-1 h-4 min-w-4 justify-center rounded-full px-1 text-[10px]">
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </Badge>
-            )}
-          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative"
+            aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : "Notifications"}
+            nativeButton={false}
+            render={
+              <Link href="/notifications">
+                <Bell className="size-5" />
+                {unreadCount > 0 && (
+                  <Badge className="absolute -right-1 -top-1 h-4 min-w-4 justify-center rounded-full px-1 text-[10px]">
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </Badge>
+                )}
+              </Link>
+            }
+          />
 
           <DropdownMenu>
             <DropdownMenuTrigger

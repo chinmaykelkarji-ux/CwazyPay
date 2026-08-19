@@ -15,6 +15,7 @@ import {
   Receipt,
   BarChart3,
   Settings,
+  ShieldCheck,
 } from "lucide-react";
 import { PERMISSIONS, type PermissionCode } from "@/server/authorization/permissions";
 
@@ -75,5 +76,14 @@ export const NAV_SECTIONS: NavItem[] = [
     ],
   },
   { label: "Reports", href: "/reports", icon: BarChart3, permission: PERMISSIONS.REPORTS_READ },
-  { label: "Settings", href: "/settings", icon: Settings, permission: PERMISSIONS.COMPANY_MANAGE },
+  {
+    label: "Settings",
+    href: "/settings",
+    icon: Settings,
+    permission: PERMISSIONS.COMPANY_MANAGE,
+    children: [
+      { label: "Company", href: "/settings", icon: Settings, permission: PERMISSIONS.COMPANY_MANAGE },
+      { label: "Audit log", href: "/settings/audit", icon: ShieldCheck, permission: PERMISSIONS.AUDIT_READ },
+    ],
+  },
 ];
