@@ -25,9 +25,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ key
     const document = await db.employeeDocument.findFirst({ where: { storageKey, companyId: ctx.companyId, deletedAt: null } });
     if (!document) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-    const baseDir = path.resolve(process.cwd(), process.env.STORAGE_LOCAL_DIR || "./.data/uploads");
-    const filePath = path.resolve(baseDir, storageKey);
-    if (!filePath.startsWith(baseDir)) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    const baseDir = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.STORAGE_LOCAL_DIR || "./.data/uploads");
+    const filePath = path.resolve(/*turbopackIgnore: true*/ baseDir, storageKey);
+    // Trailing separator matters: a bare startsWith would also accept a
+    // sibling directory whose name merely begins with the base path.
+    if (!filePath.startsWith(baseDir + path.sep)) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
     const data = await fs.readFile(filePath);
     return new NextResponse(new Uint8Array(data), {

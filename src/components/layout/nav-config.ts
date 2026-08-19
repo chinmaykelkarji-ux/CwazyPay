@@ -57,8 +57,10 @@ export const NAV_SECTIONS: NavItem[] = [
     icon: CalendarCheck,
     permission: PERMISSIONS.LEAVE_READ_SELF,
     children: [
-      { label: "Overview", href: "/leave", icon: CalendarCheck, permission: PERMISSIONS.LEAVE_READ_SELF },
-      { label: "Requests", href: "/leave/requests", icon: ClipboardList, permission: PERMISSIONS.LEAVE_READ_SELF },
+      { label: "My leave", href: "/leave", icon: CalendarCheck, permission: PERMISSIONS.LEAVE_READ_SELF },
+      // Requires leave:read_all — must match the page's own guard, or the
+      // nav offers employees a link that immediately fails authorization.
+      { label: "All requests", href: "/leave/requests", icon: ClipboardList, permission: PERMISSIONS.LEAVE_READ_ALL },
       { label: "Leave types", href: "/leave/types", icon: Settings, permission: PERMISSIONS.LEAVE_MANAGE_TYPES },
     ],
   },

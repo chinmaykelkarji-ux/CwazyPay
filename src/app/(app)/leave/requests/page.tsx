@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { requireCompanyContext, requirePermission } from "@/server/authorization/context";
+import { requireCompanyContext } from "@/server/authorization/context";
 import { PERMISSIONS } from "@/server/authorization/permissions";
 import { listLeaveRequests, listLeaveTypes } from "@/server/services/leave.service";
 import { PageHeader } from "@/components/ui/page-header";
+import { AccessDenied } from "@/components/ui/access-denied";
 import { LeaveRequestsPanel, type LeaveRequestRow } from "@/components/leave/leave-requests-panel";
 
 export const metadata: Metadata = { title: "Leave requests" };
@@ -14,7 +15,14 @@ export default async function LeaveRequestsPage({
 }) {
   const params = await searchParams;
   const ctx = await requireCompanyContext();
-  requirePermission(ctx, PERMISSIONS.LEAVE_READ_ALL);
+  if (!ctx.isSuperAdmin && !ctx.permissions.has(PERMISSIONS.LEAVE_READ_ALL)) {
+    return (
+      <div className="space-y-6">
+        <PageHeader title="Leave requests" />
+        <AccessDenied message="Only managers and HR can review the team's leave requests." />
+      </div>
+    );
+  }
 
   const [requests, leaveTypes] = await Promise.all([
     listLeaveRequests(ctx, ctx.companyId, { status: params.status }),

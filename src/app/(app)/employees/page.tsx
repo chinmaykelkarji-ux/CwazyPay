@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireCompanyContext } from "@/server/authorization/context";
+import { PERMISSIONS } from "@/server/authorization/permissions";
 import { listEmployees } from "@/server/services/employee.service";
 import { listDepartments, listDesignations } from "@/server/services/org.service";
 import { employeeFilterSchema } from "@/lib/validation/employee";
@@ -44,6 +45,10 @@ export default async function EmployeesPage({
     return `/employees?${sp.toString()}`;
   }
 
+  // Only offer the create action to users who can actually use it —
+  // otherwise a read-only viewer follows the link into an authorization error.
+  const canCreate = ctx.isSuperAdmin || ctx.permissions.has(PERMISSIONS.EMPLOYEE_WRITE);
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -51,9 +56,11 @@ export default async function EmployeesPage({
           <h1 className="text-2xl font-semibold tracking-tight">Employees</h1>
           <p className="text-muted-foreground">{total} total</p>
         </div>
-        <ButtonLink href="/employees/new">
-          <Plus className="size-4" /> Add employee
-        </ButtonLink>
+        {canCreate && (
+          <ButtonLink href="/employees/new">
+            <Plus className="size-4" /> Add employee
+          </ButtonLink>
+        )}
       </div>
 
       <form className="flex flex-wrap gap-3" method="get">
